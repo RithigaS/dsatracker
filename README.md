@@ -1,36 +1,50 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# DSA Tracker
 
-## Getting Started
+A simple website to store and practice DSA questions.
 
-First, run the development server:
+## Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- **Question Store**: View all available DSA questions.
+- **Daily Practice**: Practice questions in sets of 10.
+- **Persistence**: Progress is saved automatically using LocalStorage.
+- **History**: View previously completed sets.
+- **Alerts**: Get notified when you're running low on questions.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Folder Structure
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- `/app`: Main application code (Next.js App Router).
+  - `/questions`: Page to view all questions.
+  - `/practice`: Page for daily practice sets.
+  - `/completed`: Page to view completed sets.
+  - `/components`: Reusable UI components (Navbar, QuestionCard, etc.).
+  - `/lib`: Utility functions (data fetching).
+  - `layout.tsx`: Main layout with global styles and font settings.
+  - `page.tsx`: Home page.
+- `/data`: Contains `questions.json`, the source of truth for questions.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## How to Run
 
-## Learn More
+1. Install dependencies:
+   ```bash
+   npm install
+   ```
 
-To learn more about Next.js, take a look at the following resources:
+2. Run the development server:
+   ```bash
+   npm run dev
+   ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+3. Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Logic Explanation
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Data Source**: Questions are stored in `data/questions.json`.
+- **State Management**:
+  - `currentSetIndex`: Tracks which set of 10 questions you are currently on.
+  - `completedQuestionIds`: Tracks individual questions you have checked off.
+  - `completedSets`: Stores history of completed sets (date and questions).
+  - These are saved to the browser's `localStorage` so you don't lose progress on refresh.
+- **Practice Flow**:
+  - The app calculates the current set based on `currentSetIndex`.
+  - When you check all 10 questions, a "Next Set" button appears.
+  - Clicking it saves the current set to history and advances the index.
